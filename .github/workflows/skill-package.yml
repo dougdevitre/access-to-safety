@@ -23,6 +23,7 @@ on:
       - "facts/**"
       - "scripts/check-facts.mjs"
       - "scripts/test/**"
+      - "evals/**"
   push:
     branches: [main]
     paths:
@@ -38,6 +39,7 @@ on:
       - "facts/**"
       - "scripts/check-facts.mjs"
       - "scripts/test/**"
+      - "evals/**"
   workflow_dispatch:
 
 permissions:
@@ -126,8 +128,8 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Unit tests for the ledger check
-        run: node --test scripts/test/check-facts.test.mjs
+      - name: Unit tests (ledger check and eval structure)
+        run: node --test scripts/test/*.test.mjs
 
       # facts/ledger.json records every verified phone number, dollar figure,
       # deadline and program-status claim with its primary source and date.
